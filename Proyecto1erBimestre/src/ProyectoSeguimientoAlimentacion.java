@@ -14,7 +14,7 @@ public class ProyectoSeguimientoAlimentacion {
             int comidasDelDia = 0;
             int c = 1;
             while (c <= 3) {
-                String nombre = "";
+                String nombre;
                 if (c == 1) {
                     nombre = "Desayuno";
                 } else if (c == 2) {
@@ -22,11 +22,17 @@ public class ProyectoSeguimientoAlimentacion {
                 } else {
                     nombre = "Cena";
                 }
-                System.out.print("Realizo el " + nombre + "? (S/N): ");
-                respuesta = tcl.next().charAt(0);;
-                if (respuesta == 'S' || respuesta == 's') {
-                totalComidas++;
-                comidasDelDia++;
+                respuesta = ' ';
+                while (respuesta != 'S' && respuesta != 'N') {
+                    System.out.print("Realizo el " + nombre + "? (S/N): ");
+                    respuesta = Character.toUpperCase(tcl.next().charAt(0));
+                    if (respuesta != 'S' && respuesta != 'N') {
+                        System.out.println("Respuesta incorrecta. Escriba S o N.");
+                    }
+                }
+                if (respuesta == 'S') {
+                    totalComidas++;
+                    comidasDelDia++;
                     if (c == 1) {
                         desayunos++;
                     } else if (c == 2) {
@@ -42,9 +48,14 @@ public class ProyectoSeguimientoAlimentacion {
                         System.out.println("3. Carnes, huevos y legumbres");
                         System.out.println("4. Otros alimentos");
                         System.out.print("Elija una opcion (1-4): ");
-                        tipo = tcl.nextInt();
-                        if (tipo < 1 || tipo > 4) {
-                            System.out.println("Opcion incorrecta. Intente nuevamente.");
+                        if (tcl.hasNextInt()) {
+                            tipo = tcl.nextInt();
+                            if (tipo < 1 || tipo > 4) {
+                                System.out.println("Opcion incorrecta. Intente nuevamente.");
+                            }
+                        } else {
+                            tcl.next(); // descarta lo que no es un numero
+                            System.out.println("Debe ingresar un numero. Intente nuevamente.");
                         }
                     }
                     switch (tipo) {
