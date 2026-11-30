@@ -23,13 +23,13 @@ public class ProyectoSeguimientoAlimentacion {
                     nombre = "Cena";
                 }
                 respuesta = ' ';
-                while (respuesta != 'S' && respuesta != 'N') {
+                while (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
                     System.out.print("Realizo el " + nombre + "? (S/N): ");
                     respuesta = tcl.next().charAt(0);
-                    if (respuesta != 'S' && respuesta != 'N') {
+                    if (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
                         System.out.println("Respuesta incorrecta. Escriba S o N.");
                     }
-                }                 
+                }
                 if (respuesta == 'S' || respuesta == 's') {
                     totalComidas++;
                     comidasDelDia++;
