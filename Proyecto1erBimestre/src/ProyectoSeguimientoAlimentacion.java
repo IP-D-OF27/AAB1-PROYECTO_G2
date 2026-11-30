@@ -25,12 +25,12 @@ public class ProyectoSeguimientoAlimentacion {
                 respuesta = ' ';
                 while (respuesta != 'S' && respuesta != 'N') {
                     System.out.print("Realizo el " + nombre + "? (S/N): ");
-                    respuesta = Character.toUpperCase(tcl.next().charAt(0));
+                    respuesta = tcl.next().charAt(0);
                     if (respuesta != 'S' && respuesta != 'N') {
                         System.out.println("Respuesta incorrecta. Escriba S o N.");
                     }
-                }
-                if (respuesta == 'S') {
+                }                 
+                if (respuesta == 'S' || respuesta == 's') {
                     totalComidas++;
                     comidasDelDia++;
                     if (c == 1) {
@@ -54,7 +54,7 @@ public class ProyectoSeguimientoAlimentacion {
                                 System.out.println("Opcion incorrecta. Intente nuevamente.");
                             }
                         } else {
-                            tcl.next(); // descarta lo que no es un numero
+                            tcl.next();
                             System.out.println("Debe ingresar un numero. Intente nuevamente.");
                         }
                     }
