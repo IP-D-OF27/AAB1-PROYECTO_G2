@@ -1,13 +1,14 @@
 import java.util.Scanner;
 public class ProyectoSeguimientoAlimentacion {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner tcl = new Scanner(System.in);
         int totalComidas = 0;
         int desayunos = 0, almuerzos = 0, cenas = 0;
         int omitidas = 0;
         int frutas = 0, cereales = 0, carnes = 0, otros = 0;
         int diasCompletos = 0;
         int dia = 1;
+        char respuesta;
         while (dia <= 7) {
             System.out.println("\n--------- DIA " + dia + " ---------");
             int comidasDelDia = 0;
@@ -22,10 +23,10 @@ public class ProyectoSeguimientoAlimentacion {
                     nombre = "Cena";
                 }
                 System.out.print("Realizo el " + nombre + "? (S/N): ");
-                char respuesta = sc.next().toUpperCase().charAt(0);
-                if (respuesta == 'S') {
-                    totalComidas++;
-                    comidasDelDia++;
+                respuesta = tcl.next().charAt(0);;
+                if (respuesta == 'S' || respuesta == 's') {
+                totalComidas++;
+                comidasDelDia++;
                     if (c == 1) {
                         desayunos++;
                     } else if (c == 2) {
@@ -41,7 +42,7 @@ public class ProyectoSeguimientoAlimentacion {
                         System.out.println("3. Carnes, huevos y legumbres");
                         System.out.println("4. Otros alimentos");
                         System.out.print("Elija una opcion (1-4): ");
-                        tipo = sc.nextInt();
+                        tipo = tcl.nextInt();
                         if (tipo < 1 || tipo > 4) {
                             System.out.println("Opcion incorrecta. Intente nuevamente.");
                         }
